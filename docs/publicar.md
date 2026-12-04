@@ -1,0 +1,39 @@
+# Publicar Pacto de Ceniza
+
+El juego es una web estática (`npm run build` → `dist/`). Hay tres formas de distribuirlo, que se pueden combinar.
+
+## 1. Web instalable (PWA): disponible ya
+- Sube `dist/` a cualquier hosting estático con HTTPS (Netlify, Cloudflare Pages, GitHub Pages o Vercel).
+- En el móvil: abrir el enlace → «Añadir a pantalla de inicio». Funciona a pantalla completa y sin conexión gracias al service worker (`public/sw.js`).
+- Ventaja: sin comisiones de tienda ni revisión. Inconveniente: menos visibilidad y no hay compras integradas de Google ni Apple.
+
+## 2. Android (Google Play) con Capacitor
+```bash
+npm install @capacitor/core @capacitor/cli @capacitor/android
+npx cap init "Pacto de Ceniza" com.TUEMPRESA.pactodeceniza --web-dir dist
+npm run build && npx cap add android && npx cap sync
+npx cap open android        # abre Android Studio → Build → Generate Signed Bundle (.aab)
+```
+Requisitos de Google Play:
+- Cuenta de desarrollador (pago único de 25 USD).
+- Ficha: icono de 512 px, gráfico destacado de 1024×500, al menos 2 capturas, descripción y política de privacidad (URL pública).
+- Clasificación de contenido (cuestionario IARC) y formulario de seguridad de datos.
+- Las cuentas personales nuevas deben pasar una prueba cerrada con testers antes de producción. Consulta en Play Console los requisitos vigentes.
+- Las compras de Ámbar deben usar **Google Play Billing** (plugin de Capacitor o RevenueCat).
+
+## 3. iOS (App Store) con Capacitor
+```bash
+npm install @capacitor/ios && npx cap add ios && npx cap sync && npx cap open ios   # requiere un Mac con Xcode
+```
+- Apple Developer Program: 99 USD al año.
+- Las compras de Ámbar deben usar **In-App Purchase** de Apple.
+- Las probabilidades de los pactos deben mostrarse antes de comprar (el juego ya las muestra).
+
+## 4. Obligaciones legales a revisar antes de lanzar
+- **Probabilidades de gacha** visibles: ya cumplido en la pantalla de Pactos.
+- **Loot boxes**: Bélgica las restringe y otros países tienen normas propias. Decide en qué mercados lanzar o si el Ámbar de pago puede usarse en pactos.
+- **Protección de datos (RGPD)**: ahora la partida se guarda solo en el dispositivo. Si se añaden cuentas, analítica o anuncios, hacen falta una política de privacidad y consentimiento.
+- **Menores**: si el juego puede atraer a menores, revisa la normativa (COPPA en EE. UU., código de diseño apropiado para la edad en Reino Unido) y los límites de gasto.
+- **Nombre y marca**: comprueba que «Pacto de Ceniza» no está registrado en tu clase (OEPM/EUIPO) antes de invertir en la marca.
+
+Esto es una guía práctica, no asesoramiento legal: antes de monetizar, consúltalo con un profesional.
