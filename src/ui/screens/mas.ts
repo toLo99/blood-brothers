@@ -1,13 +1,17 @@
-import { ECOS, ITEMS, RAREZAS } from '../../core/data';
-import { atacarPlaga, clasificacion, COSTE_PLAGA, HITOS_PLAGA, luchaArena, nivelPlaga, rivales } from '../../core/meta';
+import { CAPITULOS, ECOS, RAREZAS } from '../../core/data';
+import {
+  ALIENTO_ECLIPSE, crearDuelo, crearEclipse, eclipseAbierto, HITOS_ECLIPSE, rango, resolverDuelo, resolverEclipse, rivales, RONDAS_ECLIPSE,
+} from '../../core/meta';
 import { Rng, semillaAleatoria } from '../../core/rng';
-import { exportar, hpPlaga, importar } from '../../core/state';
-import { plantilla, poderBanda } from '../../core/stats';
+import { exportar, hpEclipse, importar } from '../../core/state';
+import { clase, plantilla, poderBanda } from '../../core/stats';
 import { app, E } from '../app';
-import { reproducirCombate } from '../battleView';
-import { chipAfinidad, chipRareza, titulo } from '../comp';
+import { abrirCombate } from '../combate';
+import { bloqueCanto, chipAfinidad, chipOficio, chipRareza, filaReliquia, titulo } from '../comp';
+import { dialogo } from '../dialogo';
 import { barra, confirmar, fmt, h, modal, svg, toast } from '../dom';
-import { retratoEco } from '../portrait';
+import { retratoCustodio, retratoEco } from '../portrait';
+import { PROLOGO } from './inicio';
 
 export function pantallaMas(): HTMLElement {
   const op = (p: Parameters<typeof app.ir>[0], ico: string, t: string, d: string) =>
@@ -15,91 +19,110 @@ export function pantallaMas(): HTMLElement {
   return h('div.pantalla',
     titulo('Más'),
     h('div.rejilla2',
-      op('arena', '⚔', 'Arena', 'Reta a otros Custodios'),
-      op('plaga', '☣', 'La Plaga Gris', 'Jefe de vida compartida'),
-      op('tienda', '🛒', 'Tienda', 'Velas, cristales y elixires'),
+      op('duelos', '⚔', 'Duelos', 'Reta a otros Custodios'),
+      op('eclipse', '◐', 'Eclipse', 'El Sol Negro no muere de un golpe'),
+      op('tienda', '🛒', 'Tienda', 'Velas, sellos, elixires y lonja'),
       op('bestiario', '📖', 'Bestiario', 'Todos los Ecos conocidos'),
+      op('historia', '📜', 'Historia', 'Vuelve a leer los capítulos'),
       op('ajustes', '⚙', 'Ajustes', 'Sonido, guardado y partida'),
     ),
   );
 }
 
-// ---------------- Arena ----------------
-export function pantallaArena(): HTMLElement {
+// ---------------- Duelos ----------------
+export function pantallaDuelos(): HTMLElement {
   const est = E();
   const rv = rivales(est);
-  const tabla = clasificacion(est);
   const etiquetas = ['Asequible', 'Igualado', 'Arriesgado'];
   return h('div.pantalla',
-    titulo('Arena de Vela Gris', `Desafíos hoy: ${est.diario.tickets}/5 · ${est.arena.puntos} puntos · ${est.arena.victorias}V ${est.arena.derrotas}D`),
-    h('p.suave', `Tu poder: ${fmt(poderBanda(est))}. Las bandas rivales luchan con cuatro Ecos a la vez.`),
+    titulo('Duelos de Campanarios', `${rango(est.duelos.puntos)} · ${est.duelos.puntos} puntos · ${est.duelos.victorias}V ${est.duelos.derrotas}D`),
+    h('p.suave', `Duelos hoy: ${est.diario.tickets}. Tu poder: ${fmt(poderBanda(est))}. Combate táctico: tú decides el orden.`),
     h('div.rivales', rv.map((r, i) => h('div.rival',
-      h('div.rival-ecos', r.banda.slice(0, 4).map((c) => svg(retratoEco(c.tid!), 'retrato mini'))),
-      h('div', h('b', r.nombre), h('div.suave', `${etiquetas[i]} · poder ${fmt(r.poder)}`)),
+      svg(retratoCustodio(r.clase), 'retrato mini'),
+      h('div', h('b', r.nombre), h('div.suave', `${etiquetas[i]} · ${clase(r.clase).nombre} Nv ${r.nivel} · poder ${fmt(r.poder)} · ${r.puntos} pts`),
+        h('div.rival-ecos', r.ecos.map((e) => svg(retratoEco(e.tid), 'retrato mini')))),
       h('button.btn.peq', {
         disabled: est.diario.tickets <= 0,
-        onclick: async () => {
-          const res = luchaArena(est, r, new Rng(semillaAleatoria()));
-          if (typeof res === 'string') return toast(res, 'error');
+        onclick: () => {
+          const comb = crearDuelo(est, r, new Rng(semillaAleatoria()));
+          if (typeof comb === 'string') { toast(comb, 'error'); return; }
           app.guardar();
-          await reproducirCombate(res.aliados, res.enemigos, res.res, {
-            titulo: `Arena · ${r.nombre}`, activosEnemigos: 4,
-            resumen: h('div.resumen', h('div', `${res.puntos >= 0 ? '+' : ''}${res.puntos} puntos`),
-              res.ceniza ? h('div', `◆ +${fmt(res.ceniza)} Ceniza`) : null, res.ambar ? h('div.dorado', `⬣ +${res.ambar} Ámbar`) : null),
+          abrirCombate(comb, {
+            titulo: `Duelo · ${r.nombre}`,
+            onFin: (cb) => {
+              const res = resolverDuelo(est, r, cb);
+              app.hecho();
+              modal(h('div.resultado', h('h2', { class: res.puntos > 0 ? 'dorado' : '' }, res.puntos > 0 ? 'Victoria' : 'Derrota'),
+                h('div.resumen', h('div', `${res.puntos >= 0 ? '+' : ''}${res.puntos} puntos → ${rango(est.duelos.puntos)}`),
+                  h('div', `◆ +${fmt(res.ceniza)} Ceniza`), res.ambar ? h('div.dorado', `⬣ +${res.ambar} Ámbar`) : null)));
+            },
           });
-          app.render();
         },
       }, 'Retar'),
     ))),
-    h('h3', 'Clasificación'),
-    h('ol.clasificacion', tabla.slice(0, 15).map((f) => h('li', { class: f.yo ? 'yo' : '' }, h('span', f.nombre), h('b', fmt(f.puntos))))),
-    h('small.suave', 'Prototipo: los rivales los genera el juego. La Arena online llegará con el servidor.'),
+    h('small.suave', 'Prototipo: los rivales los genera el juego a partir de tu progreso. Los duelos en línea llegarán con el servidor.'),
   );
 }
 
-// ---------------- Plaga ----------------
-export function pantallaPlaga(): HTMLElement {
+// ---------------- Eclipse ----------------
+export function pantallaEclipse(): HTMLElement {
   const est = E();
-  const pl = est.plaga;
-  const max = hpPlaga(pl.ciclo);
-  return h('div.pantalla.plaga',
-    titulo('La Plaga Gris', `Ciclo ${pl.ciclo} · Nivel ${nivelPlaga(pl.ciclo)}`),
-    h('div.plaga-jefe', svg(retratoEco('plaga', { jefe: true }), 'retrato grande'),
+  const ec = est.eclipse;
+  const max = hpEclipse(ec.ciclo);
+  const jefe = plantilla('sol_negro');
+  if (!eclipseAbierto(est)) return h('div.pantalla', titulo('Eclipse'), h('p.consejo', 'Supera el capítulo 1 de la campaña para enfrentarte al Sol Negro.'));
+  return h('div.pantalla.eclipse',
+    titulo(jefe.nombre, `Ciclo ${ec.ciclo} · «${jefe.epiteto}»`),
+    h('div.plaga-jefe', svg(retratoEco('sol_negro', { jefe: true }), 'retrato grande'),
       h('div',
-        h('p', 'Un enjambre de olvidos que no muere en un solo asalto. Cada ataque dura 6 rondas y el daño se acumula.'),
-        barra(pl.hpRestante, max, 'hp grande'),
-        h('div', `${fmt(pl.hpRestante)} / ${fmt(max)}`),
-        h('div.suave', `Daño total infligido: ${fmt(pl.danioTotal)}`),
+        h('p', `Un eclipse con voluntad propia. Cada asalto dura ${RONDAS_ECLIPSE} rondas y su herida no se cierra: el daño se acumula entre intentos.`),
+        barra(ec.hpRestante, max, 'hp grande'),
+        h('div', `${fmt(ec.hpRestante)} / ${fmt(max)}`),
+        h('div.suave', `Daño total infligido: ${fmt(ec.danioTotal)}`),
       )),
-    h('div.hitos', HITOS_PLAGA.map((hh, i) => h('div.hito-plaga', { class: pl.recompensas.includes(i) ? 'hecho' : '' },
-      h('b', `${hh * 100} %`), h('small', `⬣ ${10 + i * 10}${i === 1 ? ' + Cristal de Filo' : i === 3 ? ' + Vela de Plata' : ''}`)))),
+    h('div.hitos', HITOS_ECLIPSE.map((x, i) => h('div.hito-plaga', { class: ec.recompensas.includes(i) ? 'hecho' : '' },
+      h('b', `${x * 100} %`), h('small', i < 3 ? `⬣ ${15 + ec.ciclo * 5} + ⚒ ${100 * ec.ciclo}` : '⬣ 60 + 🩸 + reliquia épica')))),
+    h('p.suave', 'Consejo: el Sol Negro carga su golpe cada tres rondas. Átalo o defiéndete, y guarda la Brasa para el Himno.'),
     h('button.btn.grande', {
-      onclick: async () => {
-        const r = atacarPlaga(est, new Rng(semillaAleatoria()));
-        if (typeof r === 'string') return toast(r, 'error');
+      onclick: () => {
+        const comb = crearEclipse(est, new Rng(semillaAleatoria()));
+        if (typeof comb === 'string') { toast(comb, 'error'); return; }
         app.guardar();
-        await reproducirCombate(r.aliados, r.enemigos, r.res, {
-          titulo: 'La Plaga Gris', activosEnemigos: 1, estiloFin: r.danio > 0 ? 'victoria' : 'derrota',
-          textoVictoria: '¡La Plaga se disipa!', textoDerrota: r.derrotada ? '¡La Plaga se disipa!' : 'Asalto terminado',
-          resumen: h('div.resumen', h('div', `Daño: ${fmt(r.danio)}`),
-            ...r.hitos.map((x) => h('div.dorado', `Hito ${x.hito * 100} %: ⬣ +${x.ambar}${x.item ? ` y ${ITEMS[x.item].nombre}` : ''}`)),
-            r.derrotada ? h('div.dorado', 'Una Plaga más fuerte se acerca…') : null),
+        const hpAntes = est.eclipse.hpRestante;
+        abrirCombate(comb, {
+          titulo: `◐ ${jefe.nombre}`,
+          subtitulo: `Ciclo ${ec.ciclo} · ${RONDAS_ECLIPSE} rondas`,
+          finTexto: (cb) => {
+            const d = hpAntes - cb.lado(1)[0].hp;
+            return cb.estado === 'victoria' ? { titulo: '¡El Sol Negro cae!', clase: 'victoria' }
+              : { titulo: 'El eclipse se retira', clase: d > 0 ? 'victoria' : 'derrota', texto: `Daño de este asalto: ${fmt(d)}` };
+          },
+          onFin: (cb) => {
+            const res = resolverEclipse(est, cb, new Rng(semillaAleatoria()));
+            app.hecho();
+            modal(h('div.resultado', h('h2.dorado', `Daño: ${fmt(res.danio)}`),
+              h('div.resumen', h('div', `◆ +${fmt(res.ceniza)} Ceniza`),
+                res.premios.map((p) => h('div.dorado', p)),
+                res.reliquia ? filaReliquia(res.reliquia) : null,
+                res.derrotado ? h('div.dorado', 'Un eclipse más oscuro asoma por el horizonte…') : null)));
+          },
         });
-        app.render();
       },
-    }, `Atacar (−${COSTE_PLAGA} ✦)`),
+    }, `Enfrentarlo (−${ALIENTO_ECLIPSE} ✦)`),
   );
 }
 
 // ---------------- Bestiario ----------------
 export function pantallaBestiario(): HTMLElement {
   const est = E();
+  const nuevos = ECOS.filter((p) => p.nuevo).length;
   return h('div.pantalla',
-    titulo('Bestiario', `${est.vistos.length}/${ECOS.length} Ecos conocidos`),
+    titulo('Bestiario', `${ECOS.filter((p) => est.vistos.includes(p.id)).length}/${ECOS.length} Ecos conocidos · ${nuevos} nuevos en el III`),
     h('div.rejilla-cartas', ECOS.map((p) => {
       const visto = est.vistos.includes(p.id);
       return h('button.carta', { class: `r-${p.rareza} ${visto ? '' : 'desconocido'}`, onclick: () => visto && fichaBestiario(p.id) },
         svg(retratoEco(p.id, { silueta: !visto }), 'retrato'),
+        p.nuevo ? h('div.carta-info', h('span'), h('span.nuevo', 'III')) : null,
         h('div.carta-nombre', visto ? p.nombre : '???'));
     })),
   );
@@ -109,9 +132,26 @@ function fichaBestiario(tid: string) {
   const p = plantilla(tid);
   modal(h('div.ficha',
     h('div.ficha-cab', svg(retratoEco(tid), 'retrato grande'),
-      h('div', h('h2', p.nombre), h('div.epiteto', `«${p.epiteto}»`), h('div.chips', chipRareza(p.rareza), chipAfinidad(p.afinidad), h('span.chip', p.estirpe)),
+      h('div', h('h2', p.nombre), h('div.epiteto', `«${p.epiteto}»`),
+        h('div.chips', chipRareza(p.rareza), chipAfinidad(p.afinidad), chipOficio(p.oficio)),
         h('small', `Nivel máximo ${RAREZAS[p.rareza].nivelMax} (+10 por estrella)`))),
+    bloqueCanto(p.canto),
     h('p.lore', p.lore)));
+}
+
+// ---------------- Historia ----------------
+export function pantallaHistoria(): HTMLElement {
+  const est = E();
+  return h('div.pantalla',
+    titulo('Historia', 'Lo que has vivido hasta ahora.'),
+    h('div.col',
+      h('button.tarjeta', { onclick: () => void dialogo(PROLOGO, 'Prólogo') }, h('b', 'Prólogo'), h('small', 'El Alba Rota')),
+      CAPITULOS.flatMap((cp) => [
+        est.historiaVista.includes(`intro_${cp.id}`) ? h('button.tarjeta', { onclick: () => void dialogo(cp.intro, `Capítulo ${cp.num}`) }, h('b', `${cp.num}. ${cp.nombre}`), h('small', 'Comienzo')) : null,
+        est.historiaVista.includes(`final_${cp.id}`) ? h('button.tarjeta', { onclick: () => void dialogo(cp.final, cp.nombre) }, h('b', `${cp.num}. ${cp.nombre}`), h('small', 'Desenlace')) : null,
+      ]),
+    ),
+  );
 }
 
 // ---------------- Ajustes ----------------
@@ -121,6 +161,7 @@ export function pantallaAjustes(): HTMLElement {
     titulo('Ajustes'),
     est ? h('div.col',
       h('label.ajuste', h('span', 'Sonido'), h('input', { type: 'checkbox', checked: est.ajustes.sonido, onchange: (e: Event) => { est.ajustes.sonido = (e.target as HTMLInputElement).checked; app.hecho(); } })),
+      h('label.ajuste', h('span', 'Combate automático por defecto'), h('input', { type: 'checkbox', checked: est.ajustes.auto, onchange: (e: Event) => { est.ajustes.auto = (e.target as HTMLInputElement).checked; app.hecho(); } })),
       h('label.ajuste', h('span', 'Velocidad de combate'),
         h('select', { onchange: (e: Event) => { est.ajustes.velocidad = Number((e.target as HTMLSelectElement).value) as 1 | 2 | 4; app.hecho(); } },
           [1, 2, 4].map((v) => h('option', { value: v, selected: est.ajustes.velocidad === v }, `×${v}`)))),
@@ -135,12 +176,12 @@ export function pantallaAjustes(): HTMLElement {
         h('button.btn.sec', { onclick: importarPartida }, 'Importar'),
       ),
       h('h3', 'Estadísticas'),
-      h('div.suave', `Combates: ${est.stats.combates} · Victorias: ${est.stats.victorias} · Pactos: ${est.stats.invocaciones} · Capturas: ${est.stats.capturas}`),
+      h('div.suave', `Combates: ${est.stats.combates} · Victorias: ${est.stats.victorias} · Pactos de altar: ${est.stats.invocaciones} · Ritos sellados: ${est.stats.pactos} · Coro máximo: ${est.stats.coroMax}`),
       h('h3', 'Zona de peligro'),
       h('button.btn.peligro', { onclick: async () => { if (await confirmar('Se borrará tu partida para siempre. ¿Continuar?', 'Borrar')) app.borrarPartida(); } }, 'Borrar partida'),
     ) : h('button.btn.sec', { onclick: importarPartida }, 'Importar partida'),
     h('h3', 'Acerca de'),
-    h('p.suave', 'Pacto de Ceniza · prototipo v0.1. Juego original: mundo, personajes, textos y arte creados para este proyecto.'),
+    h('p.suave', 'Pacto de Ceniza III: El Alba Rota · prototipo v0.3. Juego original: mundo, personajes, textos y arte creados para este proyecto.'),
     !est ? h('button.btn', { onclick: () => app.ir('titulo') }, 'Volver') : null,
   );
 }
@@ -150,7 +191,7 @@ function importarPartida() {
   const cerrar = modal(h('div', h('h2', 'Importar partida'), ta, h('button.btn', {
     onclick: async () => {
       const est = importar(ta.value);
-      if (!est) return toast('Código no válido.', 'error');
+      if (!est) { toast('Código no válido.', 'error'); return; }
       if (app.est && !(await confirmar('Esto reemplazará tu partida actual. ¿Seguro?', 'Reemplazar'))) return;
       app.est = est; app.guardar(); cerrar(); toast('Partida importada', 'ok'); app.ir('inicio');
     },

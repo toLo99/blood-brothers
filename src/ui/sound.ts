@@ -3,7 +3,7 @@ import { app } from './app';
 /** Efectos de sonido sintetizados con WebAudio (sin archivos externos). */
 let ctx: AudioContext | null = null;
 
-type Efecto = 'golpe' | 'critico' | 'habilidad' | 'victoria' | 'derrota' | 'pacto' | 'legendario' | 'click' | 'paso';
+export type Efecto = 'golpe' | 'critico' | 'habilidad' | 'victoria' | 'derrota' | 'pacto' | 'legendario' | 'click' | 'paso' | 'coro' | 'carga' | 'cura' | 'himno';
 
 const NOTAS: Record<Efecto, [number, number, OscillatorType, number][]> = {
   // [frecuencia, inicio(s), forma, duración]
@@ -16,6 +16,10 @@ const NOTAS: Record<Efecto, [number, number, OscillatorType, number][]> = {
   legendario: [[523, 0, 'triangle', 0.2], [659, 0.15, 'triangle', 0.2], [784, 0.3, 'triangle', 0.2], [1046, 0.45, 'triangle', 0.5]],
   click: [[660, 0, 'sine', 0.03]],
   paso: [[90, 0, 'sine', 0.12]],
+  coro: [[440, 0, 'sine', 0.12], [554, 0.06, 'sine', 0.12], [659, 0.12, 'sine', 0.18]],
+  carga: [[110, 0, 'sawtooth', 0.3], [98, 0.25, 'sawtooth', 0.35]],
+  cura: [[660, 0, 'sine', 0.12], [880, 0.08, 'sine', 0.18]],
+  himno: [[262, 0, 'triangle', 0.4], [330, 0.1, 'triangle', 0.4], [392, 0.2, 'triangle', 0.4], [523, 0.3, 'triangle', 0.6]],
 };
 
 export function sonido(e: Efecto) {

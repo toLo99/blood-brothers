@@ -2,8 +2,8 @@ import { borrar, cargar, guardar } from '../core/state';
 import type { Estado } from '../core/types';
 
 export type Pantalla =
-  | 'titulo' | 'inicio' | 'zonas' | 'expedicion' | 'banda' | 'ecos' | 'pactos'
-  | 'tienda' | 'arena' | 'plaga' | 'bestiario' | 'ajustes' | 'mas';
+  | 'titulo' | 'inicio' | 'campana' | 'mapa' | 'ciudad' | 'investigacion' | 'reliquias' | 'banda' | 'ecos' | 'pactos'
+  | 'tienda' | 'duelos' | 'eclipse' | 'bestiario' | 'historia' | 'ajustes' | 'mas';
 
 const almacen = (() => {
   try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); return localStorage; }

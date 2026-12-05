@@ -184,9 +184,9 @@ button.chip.activo { background: color-mix(in srgb, var(--c) 30%, transparent); 
   background: radial-gradient(ellipse at 50% 50%, #2a1a22, #08060a 75%); max-width: 520px; margin: 0 auto; animation: aparece .2s; }
 .combate-titulo { display: flex; justify-content: space-between; font-family: var(--serif); color: var(--oro); }
 .ronda { color: var(--suave); font-size: .85rem; font-family: var(--sans); }
-.fila-combate { display: flex; justify-content: center; gap: .4rem; min-height: 150px; align-items: flex-end; }
+.fila-combate { display: flex; justify-content: center; gap: .4rem; min-height: 140px; align-items: flex-end; }
 .fila-combate.enemigos { align-items: flex-start; }
-.unidad { position: relative; width: 23%; max-width: 104px; text-align: center; transition: opacity .3s, filter .3s, transform .3s; }
+.unidad { position: relative; width: 23%; max-width: 104px; text-align: center; transition: opacity .3s, filter .3s, transform .3s; background: none; border: 0; padding: 2px; border-radius: 10px; }
 .unidad .retrato { width: 100%; }
 .unidad.jefe { width: 34%; max-width: 150px; }
 .unidad-nombre { font-size: .68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -278,7 +278,7 @@ button.chip.activo { background: color-mix(in srgb, var(--c) 30%, transparent); 
 .rivales { display: flex; flex-direction: column; gap: .5rem; }
 .rival { display: flex; align-items: center; gap: .6rem; background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: .5rem; }
 .rival > div:nth-child(2) { flex: 1; }
-.rival-ecos { display: grid; grid-template-columns: repeat(2, 34px); gap: 2px; }
+.rival-ecos { display: flex; gap: 2px; margin-top: 3px; }
 .clasificacion { padding-left: 1.6rem; margin: 0; }
 .clasificacion li { padding: .3rem .4rem; border-bottom: 1px solid #ffffff0d; }
 .clasificacion li span { display: inline-block; width: 70%; }
@@ -296,3 +296,188 @@ button.chip.activo { background: color-mix(in srgb, var(--c) 30%, transparent); 
   .modal { border-radius: 16px; margin-bottom: 4vh; }
   .modal-fondo { align-items: center; }
 }
+
+
+/* =================== Pacto de Ceniza III =================== */
+.volver { background: none; border: 0; color: var(--suave); padding: .2rem 0; font-size: .9rem; }
+.sol-roto { position: absolute; top: 9%; left: 50%; width: 220px; height: 220px; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(circle, #f3d36b 0%, #e0603a 45%, transparent 70%); opacity: .35; filter: blur(2px);
+  -webkit-mask: conic-gradient(from 20deg, #000 0 80deg, transparent 80deg 86deg, #000 86deg 200deg, transparent 200deg 205deg, #000 205deg);
+          mask: conic-gradient(from 20deg, #000 0 80deg, transparent 80deg 86deg, #000 86deg 200deg, transparent 200deg 205deg, #000 205deg);
+  animation: latido 5s ease-in-out infinite; }
+.logo-iii { font-family: var(--serif); font-size: 2.2rem; color: var(--oro); letter-spacing: .3em; text-shadow: 0 0 16px #d9b45a88; margin-top: -.4rem; }
+.subtitulo-logo { font-family: var(--serif); font-style: italic; color: #f2e6d0; font-size: 1.15rem; letter-spacing: .1em; margin-bottom: .4rem; }
+.sello { color: var(--oro); text-shadow: 0 0 18px var(--oro); }
+
+.chip.oficio { --c: #c9b89a; }
+.senda-alba { --c: #f3d36b; }
+.senda-ceniza { --c: #e0603a; }
+.carta.senda-alba { border-color: #f3d36b66; }
+.carta.senda-ceniza { border-color: #e0603a66; }
+.carta-of { position: absolute; top: 50%; right: 6px; font-size: .75rem; text-shadow: 0 1px 2px #000; }
+.coste { display: inline-flex; flex-wrap: wrap; gap: .4rem; font-size: .8rem; color: var(--suave); }
+.coste-parte.falta { color: #f08080; }
+.canto { background: #e0603a12; border: 1px solid #e0603a3a; border-radius: 8px; padding: .4rem .5rem; margin: .25rem 0; font-size: .85rem; }
+.canto-cab { display: flex; justify-content: space-between; gap: .5rem; }
+.canto small { color: var(--suave); }
+.brasa-coste { color: var(--brasa); white-space: nowrap; }
+.custodio-ficha .stats { grid-template-columns: repeat(5, 1fr); margin: .3rem 0; }
+.huecos.dos { grid-template-columns: repeat(3, 1fr); }
+.cadena { display: flex; align-items: center; gap: .25rem; flex-wrap: wrap; margin: .5rem 0; }
+
+/* Reliquias */
+.reliquia { --c: #888; display: flex; align-items: center; gap: .5rem; width: 100%; text-align: left; background: var(--panel2); border: 1px solid color-mix(in srgb, var(--c) 45%, var(--borde)); border-left: 3px solid var(--c); border-radius: 8px; padding: .45rem .55rem; margin: .25rem 0; }
+.reliquia-ico { font-size: 1.3rem; width: 1.6rem; text-align: center; }
+.reliquia-txt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.reliquia-txt b { color: var(--c); font-size: .9rem; }
+.reliquia-txt small { color: var(--suave); font-size: .75rem; }
+.reliquia.vacia { border-style: dashed; border-left-width: 1px; color: var(--suave); }
+.portador { color: var(--oro); font-size: .7rem; max-width: 30%; text-align: right; }
+.filtro { margin: .4rem 0; }
+
+/* Diálogo */
+.dialogo { position: fixed; inset: 0; z-index: 120; background: linear-gradient(transparent 30%, #000d 70%), radial-gradient(ellipse at 50% 20%, #3a2a1a, #08060a 70%);
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 1rem; padding-bottom: max(1.2rem, env(safe-area-inset-bottom)); animation: fondo .3s; cursor: pointer; }
+.dialogo-titulo { position: absolute; top: 18%; left: 0; right: 0; text-align: center; font-family: var(--serif); font-size: 1.6rem; color: var(--oro); letter-spacing: .08em; text-shadow: 0 0 18px #d9b45a66; }
+.dialogo-caja { max-width: 500px; margin: 0 auto; width: 100%; }
+.dialogo-linea { display: flex; gap: .7rem; align-items: flex-end; background: #17121cf2; border: 1px solid var(--borde); border-radius: 14px; padding: .8rem; animation: aparece .25s; }
+.dialogo-linea.jugador { flex-direction: row-reverse; text-align: right; border-color: #d9b45a55; }
+.dialogo-linea .retrato { width: 84px; }
+.dialogo-texto b { color: var(--oro); font-family: var(--serif); }
+.dialogo-texto p { margin: .3rem 0 0; font-family: var(--serif); font-size: 1.05rem; }
+.dialogo-pie { display: block; text-align: center; color: #7a6e80; margin-top: .5rem; }
+.dialogo-saltar { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: 1rem; background: #0008; border: 1px solid var(--borde); border-radius: 99px; padding: .3rem .8rem; color: var(--suave); }
+
+/* Combate táctico */
+.combate { gap: .2rem; overflow-y: auto; }
+.combate-sub { text-align: center; color: var(--brasa); font-size: .8rem; text-transform: uppercase; letter-spacing: .15em; }
+.unidad .intencion { position: absolute; top: -4px; left: 50%; transform: translate(-50%, -100%); white-space: nowrap; font-size: .66rem; background: #1a1018ee; border: 1px solid #dd777766; color: #f3b0b0; padding: .1em .45em; border-radius: 99px; z-index: 2; }
+.fila-combate.enemigos { margin-top: 1.2rem; }
+.intencion.int-carga, .intencion.potente { background: #5a1010; color: #fff; border-color: #ff5a5a; animation: latido 1s infinite; font-weight: 700; }
+.intencion.int-canto { color: #ffd0a0; }
+.unidad .orden { position: absolute; top: 2px; left: 2px; z-index: 3; width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: #111; font-weight: 800; display: grid; place-items: center; font-size: .8rem; box-shadow: 0 0 8px var(--c); }
+.unidad-of { position: absolute; top: 4px; right: 6px; font-size: .7rem; text-shadow: 0 1px 2px #000; }
+.estados { position: absolute; top: 34%; left: 0; right: 0; font-size: .9rem; text-shadow: 0 0 4px #000; }
+.escudo-txt { font-size: .6rem; color: #7fd0ff; min-height: .8em; }
+.accion-tag { font-size: .62rem; color: var(--oro); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mira { position: absolute; bottom: 30%; left: 0; right: 0; color: var(--brasa); font-size: 1rem; text-shadow: 0 0 6px #000; }
+.unidad.aliado.abierta { outline: 2px solid var(--oro); box-shadow: 0 0 14px #d9b45a66; }
+.unidad.aliado.en-plan { outline: 1px solid #ffffff22; }
+.unidad.apuntable { outline: 2px dashed var(--brasa); animation: latido 1.2s infinite; }
+.unidad.peligro .retrato { filter: drop-shadow(0 0 8px #ff3a3a); }
+.medidores { display: flex; gap: .5rem; justify-content: center; font-size: .8rem; }
+.medidor { display: flex; align-items: center; gap: .3rem; background: #0006; border: 1px solid var(--borde); border-radius: 99px; padding: .2rem .55rem; }
+.medidor .pips { display: flex; gap: 2px; }
+.medidor i { width: 8px; height: 12px; border-radius: 2px; background: #ffffff14; display: block; }
+.medidor.brasa i.lleno { background: var(--brasa); box-shadow: 0 0 4px var(--brasa); }
+.medidor.brasa i.gasto { background: #e0603a55; outline: 1px dashed var(--brasa); }
+.medidor.brasa i.previsto { background: #e0603a33; }
+.medidor.coro i.lleno { background: #b58cff; box-shadow: 0 0 4px #b58cff; }
+.medidor.coro i.previsto { background: #b58cff55; }
+.medidor.coro b { color: #c9a8ff; }
+.menu-acciones { background: #17121cf5; border: 1px solid var(--oro); border-radius: 12px; padding: .5rem; animation: sube .18s; }
+.menu-cab { display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; font-size: .82rem; color: var(--suave); }
+.menu-cab b { color: var(--texto); font-family: var(--serif); font-size: .95rem; }
+.ventaja { color: #ff9a6a; }
+.menu-botones { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; margin: .4rem 0 .2rem; }
+.menu-botones .btn { display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.menu-botones small { font-size: .65rem; opacity: .85; font-weight: 400; }
+.btn.canto { background: linear-gradient(#8a4ac0, #54247a); border-color: #b58cff66; }
+.menu-desc { display: block; color: var(--suave); font-size: .72rem; }
+.pie-combate { flex-wrap: wrap; margin-top: .2rem; }
+.pie-combate .btn.sec.activo { border-color: var(--oro); color: var(--oro); }
+.btn.adelante { flex: 1 1 100%; font-size: 1.05rem; }
+
+/* Rito */
+.modal.rito { border-color: var(--c); box-shadow: 0 0 40px color-mix(in srgb, var(--c) 30%, transparent); }
+.rito-cab { display: flex; gap: .8rem; }
+.rito-cab h2 { margin: .1rem 0; }
+.confianza { display: flex; align-items: center; gap: .4rem; margin-top: .4rem; font-size: .85rem; }
+.confianza .barra { flex: 1; height: 10px; }
+.barra.confianza .relleno { background: linear-gradient(90deg, #a33, #e0a03a, #6fcf73); }
+.reaccion { font-family: var(--serif); font-style: italic; color: var(--suave); text-align: center; }
+.pregunta > p { font-family: var(--serif); font-size: 1.15rem; text-align: center; color: var(--texto); }
+.respuestas { display: flex; flex-direction: column; gap: .4rem; }
+.respuesta { text-align: left; background: var(--panel2); border: 1px solid var(--borde); border-radius: 10px; padding: .7rem .8rem; }
+.respuesta:hover { border-color: var(--c); }
+.respuesta.intuida { border-color: var(--oro); }
+.respuesta small { color: var(--oro); }
+.ofrendas { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.rito-tirada, .rito-final { text-align: center; display: flex; flex-direction: column; align-items: center; gap: .4rem; }
+.retrato.latiendo { animation: latido 0.9s infinite; }
+.rito-aviso { background: #d9b45a18; border: 1px solid #d9b45a55; padding: .5rem; border-radius: 8px; }
+
+/* Mapa de campaña */
+.mapa-cab { display: flex; justify-content: space-between; gap: .5rem; align-items: flex-start; }
+.mapa { position: relative; width: 100%; aspect-ratio: 340 / 520; max-height: 64vh; margin: .4rem auto; border-radius: 14px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--c) 25%, transparent), transparent 60%), linear-gradient(#141018, #0a080c); border: 1px solid var(--borde); }
+.mapa-fondo { position: absolute; inset: 0; }
+.mapa-fondo svg { width: 100%; height: 100%; }
+.mapa-svg line { stroke-width: 2.5; stroke-linecap: round; }
+.mapa-svg line.visible { stroke: #ffffff40; }
+.mapa-svg line.andado { stroke: var(--oro); stroke-width: 3; opacity: .7; }
+.mapa-svg line.niebla { stroke: #ffffff10; stroke-dasharray: 3 6; }
+.nodo { position: absolute; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%; padding: 0; display: grid; place-items: center;
+  background: #1e1824; border: 2px solid #4a3f55; font-size: 1.1rem; transition: transform .15s; }
+.nodo-ico { line-height: 1; }
+.nodo.t-elite { border-color: #c065ff; }
+.nodo.t-bastion { width: 52px; height: 52px; border-color: #a33; background: #2a1014; font-size: 1.5rem; }
+.nodo.t-santuario { border-color: #6fcf73; }
+.nodo.t-faro { border-color: #f3d36b; }
+.nodo.t-cofre { border-color: #d9b45a; }
+.nodo.t-aldea { border-color: #7fd0ff; }
+.nodo.t-campamento { border-color: var(--oro); }
+.nodo.oculto { background: #0d0b10; border-color: #2a2430; color: #4a4250; font-size: .9rem; }
+.nodo.despejado { opacity: .55; }
+.nodo.alcanzable { box-shadow: 0 0 0 3px #e0603a88, 0 0 14px #e0603a; animation: latido 1.6s infinite; opacity: 1; }
+.nodo.actual { box-shadow: 0 0 0 3px var(--oro), 0 0 18px var(--oro); opacity: 1; }
+.nodo .yo { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 26px; }
+.nodo .yo .retrato.mini { width: 26px; }
+.nodo .heraldo { position: absolute; bottom: -10px; right: -10px; background: #5a1010; border: 1px solid #ff5a5a; border-radius: 50%; width: 22px; height: 22px; display: grid; place-items: center; font-size: .8rem; animation: latido 1.2s infinite; }
+.nodo-coste { position: absolute; bottom: -14px; font-size: .6rem; color: #7fd0ff; white-space: nowrap; }
+.leyenda { font-size: .78rem; text-align: center; margin: .3rem 0; }
+.jefe-fila { display: flex; gap: .6rem; align-items: center; background: #2a1014; border: 1px solid #a3333366; border-radius: 10px; padding: .5rem; }
+.jefe-fila .retrato { width: 56px; }
+.enemigos-mini { display: flex; gap: 4px; margin: .5rem 0; }
+.objetivos { list-style: none; padding: 0; margin: .5rem 0; color: var(--suave); }
+.objetivos li { padding: .15rem 0; }
+.objetivos li.hecho { color: var(--oro); }
+.estrellas-fin { display: flex; justify-content: center; gap: .8rem; margin: .6rem 0; }
+.estrellas-fin > div { display: flex; flex-direction: column; align-items: center; width: 30%; text-align: center; color: #5a5060; }
+.estrellas-fin span { font-size: 2rem; }
+.estrellas-fin small { font-size: .68rem; }
+.estrellas-fin .hecha { color: var(--oro); }
+.estrellas-fin .nueva span { animation: brilla 1s 2; }
+
+/* Ciudad */
+.recursos { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin-bottom: .6rem; }
+.recurso-caja { background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: .45rem .3rem; text-align: center; display: flex; flex-direction: column; }
+.recurso-caja span { font-size: 1.1rem; }
+.recurso-caja small.mas { color: var(--verde); font-size: .7rem; }
+.edificios { display: flex; flex-direction: column; gap: .45rem; }
+.edificio, .investigacion { display: flex; gap: .6rem; align-items: center; background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: .55rem; }
+.edificio.bloqueado { opacity: .55; }
+.edificio-ico { font-size: 1.6rem; width: 2.2rem; text-align: center; }
+.edificio-txt { flex: 1; display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
+.edificio-txt small { color: var(--suave); font-size: .78rem; }
+.edificio-txt small.dorado { color: var(--oro); }
+.edificio-accion { align-items: flex-end; text-align: right; gap: .25rem; min-width: 92px; }
+.investigacion.hecho { border-color: #d9b45a66; background: linear-gradient(90deg, #d9b45a12, var(--panel)); }
+.rama h3 { margin-bottom: .3rem; }
+.rama .investigacion { margin-bottom: .4rem; }
+
+/* Pactos */
+.destacado { display: flex; gap: .7rem; align-items: center; background: linear-gradient(135deg, #3a2e12, #1a1018); border: 1px solid var(--oro); border-radius: 12px; padding: .6rem; margin-bottom: .7rem; }
+.destacado .retrato { width: 70px; }
+.destacado b { font-family: var(--serif); font-size: 1.1rem; display: block; }
+.destacado small { color: var(--suave); }
+.pacto-diario { border-color: #6fcf7366; }
+.pacto-eclipse { background: linear-gradient(135deg, #2a2a12, #1a1018); border-color: #d9b45a88; }
+.sendas { display: flex; flex-direction: column; gap: .4rem; margin: .5rem 0; }
+.senda { text-align: left; display: flex; flex-direction: column; background: var(--panel2); border: 1px solid var(--borde); border-radius: 10px; padding: .6rem; }
+.senda small { color: var(--suave); }
+.senda.alba b { color: #f3d36b; }
+.senda.ceniza b { color: var(--brasa); }
+.senda.marcada.alba { border-color: #f3d36b; background: #f3d36b14; }
+.senda.marcada.ceniza { border-color: var(--brasa); background: #e0603a14; }
+.huecos-reliquia { display: flex; flex-direction: column; }

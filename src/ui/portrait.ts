@@ -1,6 +1,6 @@
 import { AFINIDADES, RAREZAS } from '../core/data';
 import { clase, plantilla } from '../core/stats';
-import type { Afinidad, Estirpe } from '../core/types';
+import type { Afinidad, Estirpe, Senda } from '../core/types';
 
 /** Retratos procedurales en SVG: arte original generado a partir del id. */
 
@@ -80,7 +80,12 @@ function lienzo(af: Afinidad, marco: string, interior: string, extra = '', semil
 </svg>`;
 }
 
-export function retratoEco(tid: string, opts: { jefe?: boolean; silueta?: boolean } = {}): string {
+const TINTE_SENDA: Record<Senda, string> = {
+  alba: `<circle cx="50" cy="44" r="34" fill="none" stroke="#f3d36b" stroke-width="1.5" opacity=".7" stroke-dasharray="2 3"/><rect width="100" height="120" fill="#f3d36b" opacity=".07"/>`,
+  ceniza: `<path d="M0 120 Q25 100 50 112 Q75 100 100 120Z" fill="#e0603a" opacity=".35"/><circle cx="18" cy="104" r="1.4" fill="#ffb070"/><circle cx="82" cy="98" r="1.2" fill="#ffb070"/><circle cx="62" cy="108" r="1" fill="#ffb070"/>`,
+};
+
+export function retratoEco(tid: string, opts: { jefe?: boolean; silueta?: boolean; senda?: Senda | null } = {}): string {
   const p = plantilla(tid);
   const v = hash(tid);
   const a = AFINIDADES[p.afinidad];
@@ -90,7 +95,7 @@ export function retratoEco(tid: string, opts: { jefe?: boolean; silueta?: boolea
   if (!opts.silueta && (p.rareza === 'L' || opts.jefe)) {
     interior = `<path d="M36 ${14} L40 4 L46 12 L50 2 L54 12 L60 4 L64 14Z" fill="${opts.jefe ? '#b33' : '#e8c548'}" opacity=".9" filter="url(#brillo)"/>` + interior;
   }
-  const extra = opts.jefe ? `<rect width="100" height="120" fill="#a00" opacity=".12"/>` : '';
+  const extra = (opts.jefe ? `<rect width="100" height="120" fill="#a00" opacity=".12"/>` : '') + (opts.senda && !opts.silueta ? TINTE_SENDA[opts.senda] : '');
   const marco = opts.silueta ? '#333' : opts.jefe ? '#a33' : RAREZAS[p.rareza].color;
   return lienzo(p.afinidad, marco, interior, extra, v);
 }

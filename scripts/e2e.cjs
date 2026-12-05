@@ -1,6 +1,8 @@
-// Prueba de humo E2E: node scripts/e2e.cjs [url] [carpeta_capturas]. Requiere playwright y `npm run preview`.
+// Prueba E2E de Pacto de Ceniza III: node scripts/e2e.cjs [url] [carpeta_capturas]. Requiere playwright y `npm run preview`.
 const { chromium, devices } = require('playwright');
 const D = (process.argv[3] || 'capturas') + '/'; require('fs').mkdirSync(D, { recursive: true });
+const visible = (p, sel) => p.locator(sel).first().isVisible().catch(() => false);
+
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ ...devices['Pixel 7'] });
@@ -8,82 +10,173 @@ const D = (process.argv[3] || 'capturas') + '/'; require('fs').mkdirSync(D, { re
   const errores = [];
   p.on('pageerror', (e) => errores.push('pageerror: ' + e.message));
   p.on('console', (m) => { if (m.type() === 'error') errores.push('console: ' + m.text()); });
+  let n = 0;
+  const foto = async (nombre) => p.screenshot({ path: `${D}${String(++n).padStart(2, '0')}_${nombre}.png` });
+
   await p.goto(process.argv[2] || 'http://localhost:4173');
-  await p.screenshot({ path: D + '01_portada.png' });
+  await p.waitForTimeout(400);
+  await foto('portada');
   await p.click('text=Nueva partida');
   await p.fill('input[type=text]', 'Lía');
-  await p.click('.clase >> nth=3');
-  await p.screenshot({ path: D + '02_crear.png' });
+  await p.click('.clase >> nth=5');
+  await foto('crear');
   await p.click('text=Sellar el pacto');
-  await p.waitForTimeout(300);
-  await p.screenshot({ path: D + '03_intro.png' });
-  await p.click('.modal .cerrar');
-  await p.waitForTimeout(300);
+  await p.waitForSelector('.dialogo');
+  await foto('prologo');
+  for (let i = 0; i < 3; i++) { await p.click('.dialogo'); await p.waitForTimeout(80); }
+  await p.click('.dialogo-saltar');
+  await p.waitForTimeout(200);
   await p.click('text=Ofrenda diaria');
-  await p.screenshot({ path: D + '04_inicio.png' });
-  await p.click('nav.inferior >> text=Explorar');
-  await p.screenshot({ path: D + '05_zonas.png' });
+  await foto('inicio');
+
+  // ---- Campaña: capítulo 1
+  await p.click('nav.inferior >> text=Campaña');
+  await foto('capitulos');
   await p.click('.zona >> nth=0');
-  await p.screenshot({ path: D + '06_exp.png' });
-  // Recorrer la expedición
-  let combates = 0;
-  for (let i = 0; i < 30; i++) {
-    if (await p.locator('.combate').count()) {
+  await p.waitForTimeout(250);
+  await foto('detalle_capitulo');
+  await p.click('text=Partir');
+  await p.waitForSelector('.dialogo');
+  await foto('intro_cap1');
+  await p.click('.dialogo-saltar');
+  await p.waitForSelector('.mapa');
+  await foto('mapa');
+
+  let combates = 0, ritos = 0, eventos = 0, pasos = 0;
+  for (let guardia = 0; guardia < 120; guardia++) {
+    if (await visible(p, '.dialogo')) { await p.click('.dialogo-saltar'); await p.waitForTimeout(150); continue; }
+    if (await visible(p, '.combate')) {
       combates++;
-      if (combates === 1) { await p.waitForTimeout(900); await p.screenshot({ path: D + '07_combate.png' }); }
-      await p.click('text=Saltar');
-      await p.waitForSelector('.fin-combate');
-      if (combates === 1) await p.screenshot({ path: D + '08_fin.png' });
-      await p.click('.fin-combate .btn'); await p.waitForTimeout(200);
+      if (await visible(p, '.fin-combate')) {
+        if (combates <= 2) await foto('fin_combate');
+        console.log('  fin de combate:', (await p.locator('.fin-combate h2').textContent()), '·', await p.locator('.combate-titulo span').first().textContent());
+        await p.click('.fin-combate .btn'); await p.waitForTimeout(250); continue;
+      }
+      if (combates === 1) {
+        // Ronda manual: abrir menú de un aliado, atacar a un enemigo, revisar previsualización y lanzar.
+        await p.waitForTimeout(300);
+        await foto('combate');
+        await p.click('.unidad.aliado >> nth=1');
+        await p.waitForTimeout(150);
+        await foto('menu_acciones');
+        await p.click('.menu-botones .btn >> nth=0');
+        if (await visible(p, '.unidad.apuntable')) await p.click('.unidad.apuntable >> nth=0');
+        await p.click('.unidad.aliado >> nth=0');
+        await p.click('.menu-botones .btn >> nth=0');
+        if (await visible(p, '.unidad.apuntable')) await p.click('.unidad.apuntable >> nth=0');
+        await foto('plan');
+        await p.click('text=¡Adelante!');
+        await p.waitForTimeout(700);
+        await foto('animacion');
+      }
+      // El resto en automático a máxima velocidad
+      if (await visible(p, 'button:has-text("▶ Auto")')) {
+        while (!(await visible(p, 'button:has-text("×4")'))) await p.click('.pie-combate button:has-text("×")');
+        await p.click('button:has-text("▶ Auto")');
+      }
+      await p.waitForSelector('.fin-combate', { timeout: 120000 });
       continue;
     }
-    if (await p.locator('.cautivo').count()) {
-      await p.screenshot({ path: D + '09_cautivo.png' });
-      await p.click('.cautivo .btn >> nth=0'); await p.waitForTimeout(200);
+    if (await visible(p, '.modal.rito')) {
+      ritos++;
+      if (ritos === 1) await foto('rito');
+      if (await visible(p, '.respuesta')) { await p.click('.respuesta >> nth=0'); await p.waitForTimeout(120); continue; }
+      if (await visible(p, 'button:has-text("Sellar el pacto")')) {
+        if (ritos === 1) await foto('rito_ofrenda');
+        await p.click('button:has-text("Sellar el pacto")');
+        await p.waitForTimeout(1200);
+        if (ritos === 1) await foto('rito_final');
+        await p.click('.rito-final .btn'); await p.waitForTimeout(200); continue;
+      }
+    }
+    if (await visible(p, '.modal-fondo:not(.saliendo) .resultado')) {
+      if (combates === 1) await foto('botin');
+      console.log('  resultado:', (await p.locator('.modal-fondo:not(.saliendo) .resultado h2').textContent()));
+      await p.click('.modal-fondo:not(.saliendo) .resultado .btn'); await p.waitForTimeout(250); continue;
+    }
+    if (await visible(p, '.modal-fondo:not(.saliendo) .evento')) {
+      eventos++;
+      if (eventos === 1) await foto('evento');
+      await p.click('.modal-fondo:not(.saliendo) .evento .btn'); await p.waitForTimeout(250); continue;
+    }
+    if (await visible(p, '.nodo.alcanzable')) {
+      // Avanza hacia el Bastión: el nodo alcanzable más alto en pantalla
+      const nodos = await p.locator('.nodo.alcanzable').all();
+      let mejor = nodos[0], y = Infinity;
+      for (const x of nodos) { const bb = await x.boundingBox(); if (bb && bb.y < y) { y = bb.y; mejor = x; } }
+      await mejor.click();
+      pasos++;
+      if (pasos === 3) { await p.waitForTimeout(200); await foto('mapa_avance'); }
+      await p.waitForTimeout(250);
       continue;
     }
-    if (await p.locator('.modal-fondo:not(.saliendo) .evento').count()) { await p.click('.evento .btn'); await p.waitForTimeout(250); continue; }
-    if (await p.locator('.puerta').count()) { await p.click('.puerta >> nth=0'); await p.waitForTimeout(150); continue; }
     break;
   }
-  await p.screenshot({ path: D + '10_tras_exp.png' });
+  await p.waitForTimeout(300);
+  await foto('tras_campana');
+  console.log(`Campaña: ${pasos} pasos, ${combates} vistas de combate, ${ritos} pasos de Rito, ${eventos} eventos`);
+
+  // ---- Ciudad
+  await p.click('nav.inferior >> text=Ciudad');
+  await foto('ciudad');
+  const construir = p.locator('.edificio .btn:not([disabled])').first();
+  if (await construir.count()) { await construir.click(); await p.waitForTimeout(200); }
+  await p.click('text=Investigación');
+  await foto('investigacion');
+  await p.click('text=‹ Ciudad');
+  await p.click('text=Forja y reliquias');
+  await p.click('.tarjeta .btn >> text=Al azar');
+  await p.waitForTimeout(300);
+  await foto('forja');
+  await p.click('.modal .cerrar'); await p.waitForTimeout(250);
+
+  // ---- Banda y Ecos
   await p.click('nav.inferior >> text=Banda');
-  await p.screenshot({ path: D + '11_banda.png' });
-  await p.click('nav.inferior >> text=Ecos');
-  await p.screenshot({ path: D + '12_ecos.png' });
+  await foto('banda');
+  await p.click('text=❖ Ecos');
   await p.click('.rejilla-cartas .carta >> nth=0');
   await p.waitForTimeout(300);
-  await p.screenshot({ path: D + '13_detalle.png' });
-  await p.click('.modal .cerrar');
-  await p.waitForTimeout(250);
+  await foto('detalle_eco');
+  await p.click('.modal .cerrar'); await p.waitForTimeout(250);
+
+  // ---- Pactos
   await p.click('nav.inferior >> text=Pactos');
-  await p.screenshot({ path: D + '14_pactos.png' });
-  await p.click('.pacto-sangre .btn');
-  await p.waitForTimeout(1500);
-  await p.screenshot({ path: D + '15_invocacion.png' });
-  await p.click('.invocacion .btn');
-  await p.waitForTimeout(250);
+  await foto('pactos');
+  await p.click('.pacto-diario .btn');
+  await p.waitForTimeout(1200);
+  await foto('pacto_revelado');
+  await p.click('.invocacion .btn'); await p.waitForTimeout(250);
+
+  // ---- Duelos y Eclipse
   await p.click('nav.inferior >> text=Más');
-  await p.click('text=La Plaga Gris');
-  await p.screenshot({ path: D + '16_plaga.png' });
-  await p.click('text=Atacar');
-  await p.click('text=Saltar'); await p.waitForSelector('.fin-combate');
-  await p.screenshot({ path: D + '17_plaga_fin.png' });
-  await p.click('.fin-combate .btn');
-  await p.click('nav.inferior >> text=Más'); await p.click('text=Arena');
-  await p.screenshot({ path: D + '18_arena.png' });
+  await foto('mas');
+  await p.click('text=Duelos');
+  await foto('duelos');
   await p.click('.rival .btn >> nth=0');
-  await p.click('text=Saltar'); await p.waitForSelector('.fin-combate'); await p.click('.fin-combate .btn');
-  await p.click('nav.inferior >> text=Más'); await p.click('text=Tienda');
-  await p.screenshot({ path: D + '19_tienda.png' });
-  await p.click('nav.inferior >> text=Más'); await p.click('text=Bestiario');
-  await p.screenshot({ path: D + '20_bestiario.png' });
-  await p.click('nav.inferior >> text=Más'); await p.click('text=Ajustes');
-  await p.screenshot({ path: D + '21_ajustes.png' });
-  // Persistencia
-  await p.reload();
-  const cont = await p.textContent('.portada');
-  console.log('tras recargar:', cont.includes('Continuar'));
-  console.log('combates', combates, 'ERRORES:', errores.length ? errores : 'ninguno');
+  await p.waitForSelector('.combate');
+  if (await visible(p, 'button:has-text("▶ Auto")')) await p.click('button:has-text("▶ Auto")');
+  await p.waitForSelector('.fin-combate', { timeout: 120000 });
+  await p.click('.fin-combate .btn'); await p.waitForTimeout(300);
+  await foto('duelo_resultado');
+  await p.click('.modal .cerrar'); await p.waitForTimeout(250);
+  await p.click('nav.inferior >> text=Más');
+  await p.click('text=Eclipse');
+  await foto('eclipse');
+  await p.click('nav.inferior >> text=Más');
+  await p.click('text=Tienda');
+  await foto('tienda');
+  await p.click('nav.inferior >> text=Más');
+  await p.click('text=Bestiario');
+  await foto('bestiario');
+  await p.click('nav.inferior >> text=Más');
+  await p.click('text=Historia');
+  await foto('historia');
+  await p.click('nav.inferior >> text=Inicio');
+  await foto('inicio_final');
+
+  const estado = await p.evaluate(() => JSON.parse(localStorage.getItem('pacto_de_ceniza_III_v1')));
+  console.log(`Estado: nivel ${estado.jugador.nivel}, ecos ${estado.ecos.length}, capítulos ${JSON.stringify(Object.fromEntries(Object.entries(estado.capitulos).map(([k, v]) => [k, v.superado])))}`);
+  console.log(errores.length ? 'ERRORES:\n' + errores.join('\n') : 'Sin errores de consola.');
   await b.close();
-})().catch((e) => { console.error('FALLO', e); process.exit(1); });
+  process.exit(errores.length ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

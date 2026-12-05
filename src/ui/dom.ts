@@ -22,6 +22,12 @@ export function h<K extends keyof HTMLElementTagNameMap>(sel: K | `${K}.${string
   return el;
 }
 
+/** Sustituye el contenido de un elemento (admite null/false como h()). */
+export function rellenar(el: HTMLElement, ...hijos: Hijo[]) {
+  el.replaceChildren();
+  anadir(el, hijos);
+}
+
 function anadir(el: HTMLElement, hijos: Hijo[]) {
   for (const c of hijos) {
     if (c === null || c === undefined || c === false) continue;

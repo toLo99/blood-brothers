@@ -4,15 +4,18 @@ import { app, type Pantalla } from './ui/app';
 import { barraSuperior, navInferior } from './ui/comp';
 import { h, tiempo } from './ui/dom';
 import { pantallaBanda, pantallaEcos } from './ui/screens/banda';
-import { pantallaExpedicion, pantallaZonas } from './ui/screens/expedicion';
+import { pantallaCampana, pantallaMapa } from './ui/screens/campana';
+import { pantallaCiudad, pantallaInvestigacion, pantallaReliquias } from './ui/screens/ciudad';
 import { pantallaInicio, pantallaTitulo } from './ui/screens/inicio';
-import { pantallaAjustes, pantallaArena, pantallaBestiario, pantallaMas, pantallaPlaga } from './ui/screens/mas';
+import { pantallaAjustes, pantallaBestiario, pantallaDuelos, pantallaEclipse, pantallaHistoria, pantallaMas } from './ui/screens/mas';
 import { pantallaPactos, pantallaTienda } from './ui/screens/pactos';
 
 const PANTALLAS: Record<Pantalla, () => HTMLElement> = {
-  titulo: pantallaTitulo, inicio: pantallaInicio, zonas: pantallaZonas, expedicion: pantallaExpedicion,
+  titulo: pantallaTitulo, inicio: pantallaInicio, campana: pantallaCampana, mapa: pantallaMapa,
+  ciudad: pantallaCiudad, investigacion: pantallaInvestigacion, reliquias: pantallaReliquias,
   banda: pantallaBanda, ecos: pantallaEcos, pactos: pantallaPactos, tienda: pantallaTienda,
-  arena: pantallaArena, plaga: pantallaPlaga, bestiario: pantallaBestiario, ajustes: pantallaAjustes, mas: pantallaMas,
+  duelos: pantallaDuelos, eclipse: pantallaEclipse, bestiario: pantallaBestiario, historia: pantallaHistoria,
+  ajustes: pantallaAjustes, mas: pantallaMas,
 };
 
 const raiz = document.getElementById('app')!;
@@ -32,7 +35,11 @@ setInterval(() => {
   if (!est) return;
   const antes = est.jugador.aliento;
   regenerarAliento(est);
-  if (est.jugador.aliento !== antes) { app.guardar(); if (!document.querySelector('.modal-fondo, .combate')) app.render(); return; }
+  if (est.jugador.aliento !== antes) {
+    app.guardar();
+    if (!document.querySelector('.modal-fondo, .combate, .dialogo')) app.render();
+    return;
+  }
   const r = document.getElementById('reloj-aliento');
   if (r) r.textContent = tiempo(msSiguienteAliento(est));
 }, 1000);
