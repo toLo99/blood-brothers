@@ -1,11 +1,11 @@
 # Hoja de ruta
 
 ## Hecho
-### v0.1 · Pacto de Ceniza (rama `juego/coleccion`)
+### v0.1 · Pacto de Ceniza (etiqueta `v0.1`)
 - [x] Bucle completo: expedición → combate automático → captura → mejora → zona siguiente.
 - [x] 6 clases, 27 Ecos, 8 zonas con guardián, Arena y Plaga Gris.
 
-### v0.3 · Pacto de Ceniza III: El Alba Rota (rama `juego/pacto3`)
+### v0.3 · Pacto de Ceniza III: El Alba Rota (etiqueta `v0.3`)
 - [x] Combate táctico: orden elegido por el jugador, Coro persistente, Brasa, Himnos, oficios, intenciones visibles y cargas de jefe.
 - [x] Campaña de 5 capítulos en mapa por capas, con niebla, Heraldos, 6 tipos de nodo y 3 estrellas por capítulo.
 - [x] Rito del Pacto con preguntas según el temperamento, ofrendas y confianza.

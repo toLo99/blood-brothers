@@ -15,12 +15,14 @@ Lo que trae el III:
 - **Fusión con dos sendas** (Alba o Ceniza).
 - **Pactos** con un destacado semanal, **duelos** y el **Eclipse**, un jefe de vida persistente.
 
-Proyecto independiente: no tiene relación con rAthena ni con el resto del repositorio.
+La rama `main` contiene la última entrega. Cada versión publicada queda marcada con una etiqueta:
 
-| Rama | Contenido |
+| Etiqueta | Contenido |
 |---|---|
-| `juego/coleccion` | Pacto de Ceniza (v0.1): combate automático, expediciones y captura con velas. |
-| `juego/pacto3` | Pacto de Ceniza III: El Alba Rota (v0.3). Es esta rama. |
+| `v0.1` | Pacto de Ceniza: combate automático, expediciones y captura con velas. |
+| `v0.3` | Pacto de Ceniza III: El Alba Rota. Es la versión actual de `main`. |
+
+Para jugar a una versión anterior: `git checkout v0.1`.
 
 ## Regla de oro
 Las mecánicas del género son libres. El nombre, el mundo, los personajes, el arte y los textos son **100 % propios**.
