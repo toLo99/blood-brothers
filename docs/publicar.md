@@ -3,7 +3,11 @@
 El juego es una web estática (`npm run build` → `dist/`). Hay tres formas de distribuirlo, que se pueden combinar.
 
 ## 1. Web instalable (PWA): disponible ya
-- Sube `dist/` a cualquier hosting estático con HTTPS (Netlify, Cloudflare Pages, GitHub Pages o Vercel).
+- Web pública: **https://tolo99.github.io/blood-brothers/**. La portada está en la raíz y el juego en `/jugar/`.
+  - La publica GitHub Pages con el workflow `.github/workflows/web.yml` en cada cambio de `main`.
+  - Activación (una sola vez): *Settings → Pages → Build and deployment → Source: GitHub Actions*.
+  - GitHub Pages es gratis en repositorios públicos. En uno privado necesita un plan de pago de GitHub.
+  - Para otro hosting (Netlify, Cloudflare Pages o Vercel): `npm run sitio` y sube la carpeta `sitio/`.
 - En el móvil: abrir el enlace → «Añadir a pantalla de inicio».
   - Funciona a pantalla completa y sin conexión gracias al service worker (`public/sw.js`, caché `pacto-iii-v1`).
   - Sube el nombre de la caché en cada versión publicada para que los móviles descarguen la nueva.

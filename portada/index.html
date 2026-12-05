@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pacto de Ceniza III: El Alba Rota</title>
+  <meta name="description" content="RPG gótico gratuito para el móvil y el navegador. Combate táctico por turnos, 40 Ecos a los que convencer y una ciudad que reconstruir bajo un sol agrietado.">
+  <meta name="theme-color" content="#0f0b12">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pacto de Ceniza III: El Alba Rota">
+  <meta property="og:description" content="El sol ha vuelto a salir, pero ha salido roto. RPG gótico gratuito con combate táctico, 40 Ecos y una ciudad que reconstruir.">
+  <meta property="og:image" content="https://tolo99.github.io/blood-brothers/og.jpg">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="module" src="./portada.ts"></script>
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="#arriba">Pacto de Ceniza III</a>
+  <nav class="enlaces" aria-label="Secciones">
+    <a href="#combate">Combate</a><a href="#mapa">Mapa</a><a href="#ecos">Ecos</a><a href="#ciudad">Ciudad</a><a href="#capitulos">Capítulos</a><a href="#grabados">Grabados</a>
+  </nav>
+  <a class="btn" href="./jugar/">Jugar gratis</a>
+</header>
+
+<main id="arriba">
+  <section class="portada">
+    <div class="cabecera">
+      <p class="oreja">Se juega gratis<br>en el navegador</p>
+      <h1 class="nombre">Pacto de Ceniza</h1>
+      <p class="oreja der">Edición III<br>El Alba Rota</p>
+    </div>
+    <p class="fecha"><span>Vela Gris, primer día del Alba Rota</span><span class="ed">Edición III · El Alba Rota</span><span>Precio: un puñado de Ceniza</span></p>
+    <h2 class="titular">El sol ha vuelto a salir. Pero ha salido roto.</h2>
+    <div class="entrada">
+      <p class="deck">Alguien está segando la luz que queda. Tú eres el Custodio: reúne una banda de Ecos, cruza la Niebla y
+        recupera el amanecer antes de que se apague del todo.</p>
+      <div class="acciones">
+        <a class="btn grande" href="./jugar/">Jugar ahora</a>
+        <span class="nota">Gratis y sin registro, en el móvil o en el ordenador.</span>
+      </div>
+    </div>
+    <figure class="grabado">
+      <div id="grabado" class="lamina" role="img" aria-label="Un sol agrietado asoma tras los campanarios de Vela Gris. En la colina, el Custodio y Aurel lo miran; en la niebla brillan los ojos de los Ecos."></div>
+      <figcaption>Grabado: el Alba Rota, vista desde los Caminos Grises.</figcaption>
+    </figure>
+  </section>
+
+  <section class="banda" id="combate">
+    <p class="seccion">Crónica de guerra</p>
+    <div class="articulo">
+      <div class="texto">
+        <h2>Gana quien sabe en qué orden atacar</h2>
+        <p>Antes de cada ronda ves lo que van a hacer los enemigos. Tú decides quién actúa primero y qué hace: atacar,
+          lanzar su canto, defenderse o soltar el Himno del Custodio.</p>
+        <div class="coro" aria-label="Ejemplo de Coro: Llama, Raíz, Marea y Llama encadenadas multiplican el daño">
+          <span class="nota-coro" style="--c:#e2553b">Llama<small>×1,00</small></span>
+          <span class="nota-coro" style="--c:#5bbf4f">Raíz<small>×1,15</small></span>
+          <span class="nota-coro" style="--c:#3b8fe2">Marea<small>×1,30</small></span>
+          <span class="nota-coro" style="--c:#e2553b">Llama<small>×1,45</small></span>
+        </div>
+        <ul class="claves">
+          <li><b>Coro.</b> Encadena afinidades que resuenan y cada golpe pega más fuerte, hasta ×1,75. El Coro se guarda para la ronda siguiente.</li>
+          <li><b>Brasa.</b> Cada ataque la carga. Con ella se pagan los cantos y, cuando está llena, el Himno.</li>
+          <li><b>Jefes.</b> Cada tres rondas preparan un golpe enorme. Átalos a tiempo y se lo cortas.</li>
+        </ul>
+      </div>
+      <figure class="movil"><img src="./capturas/combate.webp" width="540" height="1099" loading="lazy" alt="Combate: la banda con el orden de acción marcado frente a dos enemigos"></figure>
+    </div>
+  </section>
+
+  <section class="banda alt" id="mapa">
+    <p class="seccion">Sucesos</p>
+    <div class="articulo invertido">
+      <div class="texto">
+        <h2>Los Heraldos te siguen la pista</h2>
+        <p>Cada capítulo es un mapa nuevo cubierto de niebla. Por cada paso que das, los Heraldos dan otro hacia ti. Si te
+          alcanzan, te emboscan; si los sorprendes tú, empiezas el combate con ventaja.</p>
+        <p>Por el camino hay cofres, aldeas donde se esconde algún Eco, santuarios que curan a la banda y faros que
+          iluminan el mapa entero.</p>
+        <ul class="claves">
+          <li><b>Tres estrellas por capítulo:</b> ganar, ganar sin bajas y ganar sin dar rodeos.</li>
+        </ul>
+      </div>
+      <figure class="movil"><img src="./capturas/mapa.webp" width="540" height="1099" loading="lazy" alt="Mapa del capítulo con el camino recorrido, un santuario y el Bastión del jefe"></figure>
+    </div>
+  </section>
+
+  <section class="banda" id="ecos">
+    <p class="seccion">Ecos de sociedad</p>
+    <div class="articulo">
+      <div class="texto">
+        <h2>Un Eco no se captura: se le convence</h2>
+        <p>Los Ecos son recuerdos de Vela Gris con forma de criatura. Tras vencer a uno puedes hablar con él. Cada Eco tiene
+          su temperamento (melancólico, colérico, vanidoso o curioso) y no le gustan las mismas respuestas.</p>
+        <p>Gánate su confianza, ofrécele una vela y sella el pacto. Si acepta, se une a tu banda.</p>
+      </div>
+      <figure class="movil abajo"><img src="./capturas/rito.webp" width="540" height="1099" loading="lazy" alt="Rito del Pacto: un Eco pregunta y hay tres respuestas posibles"></figure>
+    </div>
+    <h3 class="sub">Algunos de los 40 Ecos</h3>
+    <div id="bestiario" class="bestiario"></div>
+    <p class="pie" id="resto"></p>
+  </section>
+
+  <section class="banda alt" id="ciudad">
+    <p class="seccion">Obras públicas</p>
+    <div class="articulo invertido">
+      <div class="texto">
+        <h2>Vela Gris se levanta de sus cenizas</h2>
+        <p>Ocho edificios trabajan aunque no estés jugando: el Mercado da Ceniza, la Fundición hierro, la Cerería velas y la
+          Biblioteca saber para investigar doce avances.</p>
+        <p>En la Forja se hacen reliquias para tu banda. Al fusionar un Eco eliges su senda: <b>Alba</b>, que protege y
+          cura, o <b>Ceniza</b>, que golpea más fuerte.</p>
+      </div>
+      <figure class="movil"><img src="./capturas/ciudad.webp" width="540" height="1099" loading="lazy" alt="La ciudad con sus recursos y la lista de edificios"></figure>
+    </div>
+  </section>
+
+  <section class="banda" id="capitulos">
+    <p class="seccion">La ruta del Custodio</p>
+    <h2>Cinco capítulos hasta la Torre del Alba Rota</h2>
+    <ol id="ruta" class="ruta"></ol>
+  </section>
+
+  <section class="banda alt" id="grabados">
+    <p class="seccion">Grabados</p>
+    <div class="titulo-tira">
+      <h2>Así se ve en el móvil</h2>
+      <div class="flechas"><button type="button" id="ant" aria-label="Anterior">‹</button><button type="button" id="sig" aria-label="Siguiente">›</button></div>
+    </div>
+    <div class="tira" id="tira" tabindex="0" aria-label="Capturas del juego">
+      <figure><img src="./capturas/titulo.webp" width="540" height="1099" loading="lazy" alt="Pantalla de título"><figcaption>La portada</figcaption></figure>
+      <figure><img src="./capturas/prologo.webp" width="540" height="1099" loading="lazy" alt="Aurel cuenta el prólogo"><figcaption>El prólogo, con Aurel</figcaption></figure>
+      <figure><img src="./capturas/coro.webp" width="540" height="1099" loading="lazy" alt="Combate con el Coro activo"><figcaption>El Coro en marcha</figcaption></figure>
+      <figure><img src="./capturas/victoria.webp" width="540" height="1099" loading="lazy" alt="Pantalla de victoria"><figcaption>Victoria</figcaption></figure>
+      <figure><img src="./capturas/faro.webp" width="540" height="1099" loading="lazy" alt="Evento del faro en el mapa"><figcaption>Un faro en la niebla</figcaption></figure>
+      <figure><img src="./capturas/eco.webp" width="540" height="1099" loading="lazy" alt="Ficha de un Eco con sus atributos"><figcaption>La ficha de cada Eco</figcaption></figure>
+      <figure><img src="./capturas/pacto.webp" width="540" height="1099" loading="lazy" alt="Un Eco nuevo responde al pacto"><figcaption>Un pacto sellado</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cartel">
+    <div class="aviso">
+      <p class="seccion">Aviso</p>
+      <h2>Se buscan Custodios</h2>
+      <p>Se juega gratis en el navegador del móvil o del ordenador, sin registro. Para tenerlo como una app, ábrelo en el
+        móvil y elige «Añadir a pantalla de inicio». Tu partida se guarda en tu dispositivo.</p>
+      <a class="btn grande" href="./jugar/">Jugar ahora</a>
+      <p class="letra-pequena">Versión de prueba 0.3: el arte definitivo está en camino. Versiones para Android e iOS en preparación.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="pie-pagina">
+  <p>Pacto de Ceniza es un juego original: su mundo, sus personajes, sus textos y su arte son propios. © 2026.</p>
+</footer>
+</body>
+</html>

@@ -36,6 +36,15 @@ npm run build      # comprueba los tipos y genera dist/ (web estática, instalab
 npm run preview    # sirve dist/ en http://localhost:4173
 ```
 
+## Web pública
+**https://tolo99.github.io/blood-brothers/** (GitHub Pages): portada del juego y, en `/jugar/`, el juego completo.
+Se publica sola con cada cambio en `main` (`.github/workflows/web.yml`).
+```bash
+npm run portada                        # portada en modo desarrollo
+npm run sitio                          # genera sitio/: la portada en la raíz y el juego en sitio/jugar/
+npx vite preview --outDir sitio        # sirve sitio/ en http://localhost:4173
+```
+
 ## Comprobar
 ```bash
 npm test                          # 25 tests de la lógica (Vitest)
@@ -65,6 +74,7 @@ src/ui/screens/  pantallas: inicio, campaña y mapa, ciudad, banda, pactos y má
 tests/           tests unitarios de la lógica
 scripts/         simulación de progresión (progresion.sim.ts) y prueba E2E (e2e.cjs)
 public/          iconos, manifiesto PWA y service worker
+portada/         portada pública: «El Pregón de Vela Gris», con retratos y capítulos leídos de src/core
 docs/            diseño, publicación y hoja de ruta
 ```
 

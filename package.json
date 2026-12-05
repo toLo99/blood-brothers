@@ -8,9 +8,13 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "sim": "vitest run --silent=false -c vitest.sim.config.ts"
+    "sim": "vitest run --silent=false -c vitest.sim.config.ts",
+    "sitio": "tsc --noEmit && vite build -c vite.portada.config.ts && vite build --outDir sitio/jugar",
+    "portada": "vite -c vite.portada.config.ts"
   },
   "devDependencies": {
+    "@fontsource/eb-garamond": "^5.3.0",
+    "@fontsource/unifrakturmaguntia": "^5.3.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
